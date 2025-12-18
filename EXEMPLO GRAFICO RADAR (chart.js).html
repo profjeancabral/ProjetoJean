@@ -1,0 +1,86 @@
+<canvas id="graficoFnaf"></canvas>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const ctx = document.getElementById('graficoFnaf');
+
+
+new Chart(ctx, {
+  type: 'radar',
+  data: {
+    labels: ['Terror', 'Gráficos', 'Jogabilidade', 'História', 'Criatividade', 'Desempenho'],
+    datasets: [
+      {
+        label: 'FNaF 1',
+        data: [95, 70, 75, 85, 90, 80],
+        fill: true,
+        backgroundColor: 'rgba(255, 206, 86, 0.3)',
+        borderColor: 'rgba(255, 206, 86, 1)',
+        pointBackgroundColor: '#FFCE56',
+        pointHoverBackgroundColor: '#FFB200'
+      },
+      {
+        label: 'Ultimate Custom Night (UCN)',
+        data: [85, 75, 90, 70, 95, 85],
+        fill: true,
+        backgroundColor: 'rgba(54, 162, 235, 0.3)',
+        borderColor: 'rgba(54, 162, 235, 1)',
+        pointBackgroundColor: '#36A2EB',
+        pointHoverBackgroundColor: '#007BFF'
+      },
+      {
+        label: 'Security Breach',
+        data: [60, 95, 65, 70, 80, 55],
+        fill: true,
+        backgroundColor: 'rgba(255, 99, 132, 0.3)',
+        borderColor: 'rgba(255, 99, 132, 1)',
+        pointBackgroundColor: '#FF6384',
+        pointHoverBackgroundColor: '#E60026'
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    scales: {
+      r: {
+        beginAtZero: true,
+        max: 100,
+        ticks: {
+          stepSize: 20,
+          color: '#333'
+        },
+        grid: {
+          color: 'rgba(0, 0, 0, 0.1)'
+        },
+        angleLines: {
+          color: 'rgba(0, 0, 0, 0.2)'
+        },
+        pointLabels: {
+          color: '#222',
+          font: { size: 14 }
+        }
+      }
+    },
+    animation: {
+      duration: 2000,
+      easing: 'easeOutElastic',
+      onComplete: () => {
+        console.log('Gráfico FNaF carregado com sucesso!');
+      }
+    },
+    plugins: {
+      legend: {
+        position: 'top',
+        labels: { color: '#111', font: { size: 14 } }
+      },
+      title: {
+        display: true,
+        text: 'Comparativo de Críticas — Série Five Nights at Freddy’s (%)',
+        color: '#111',
+        font: { size: 18 }
+      }
+    }
+  }
+});
+</script>
